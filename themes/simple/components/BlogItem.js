@@ -1,5 +1,4 @@
 import SmartLink from '@/components/SmartLink'
-import JournalIcon from './JournalIcon'
 import AuthorAvatar, { getPostAuthors } from './AuthorAvatar'
 import PostImageStack from './PostImageStack'
 
@@ -9,12 +8,12 @@ export const BlogItem = ({ post }) => {
     post.title?.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u, '') ||
     '제목 없는 글'
   const date = post.publishDate
-    ? new Intl.DateTimeFormat('ko-KR', {
+    ? new Intl.DateTimeFormat('sv-SE', {
         year: 'numeric',
-        month: 'long',
-        day: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
         timeZone: 'Asia/Seoul'
-      }).format(new Date(post.publishDate))
+      }).format(new Date(post.publishDate)).replaceAll('-', '.')
     : post.publishDay
   return (
     <article className='journal-post'>
@@ -52,9 +51,6 @@ export const BlogItem = ({ post }) => {
                   {post.tags.map(tag => `#${tag}`).join('  ')}
                 </span>
               )}
-            </span>
-            <span className='journal-post-read'>
-              글 읽기 <JournalIcon name='next' size={16} />
             </span>
           </div>
         </div>
