@@ -1070,7 +1070,58 @@ const Style = () => (
     }
     #theme-simple .journal-post-link {
       min-height: 0;
-      padding: 29px 32px;
+      padding: 20px 28px;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+    }
+    #theme-simple .journal-post-link:has(.journal-photo-stack) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    #theme-simple .journal-post-copy {
+      min-width: 0;
+    }
+    #theme-simple .journal-photo-anchor {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      top: 0;
+      left: 0;
+    }
+    #theme-simple .journal-photo-stack {
+      position: relative;
+      display: block;
+      width: 132px;
+      height: 100px;
+      margin: 8px 0;
+      flex-shrink: 0;
+    }
+    #theme-simple .journal-photo-stack img {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 112px;
+      height: 88px !important;
+      object-fit: cover;
+      border: 3px solid var(--j-card);
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.13);
+      z-index: 3;
+      transform: rotate(-3deg);
+    }
+    #theme-simple .journal-photo-stack img:nth-child(2) {
+      left: 9px;
+      top: 4px;
+      z-index: 2;
+      transform: rotate(4deg);
+    }
+    #theme-simple .journal-photo-stack img:nth-child(3) {
+      left: 18px;
+      top: 0;
+      z-index: 1;
+      transform: rotate(9deg);
     }
     #theme-simple .journal-post-top {
       gap: 12px;
@@ -1085,17 +1136,17 @@ const Style = () => (
       font-weight: 600;
     }
     #theme-simple .journal-post h2 {
-      font-size: 25px;
+      font-size: 23px;
       font-weight: 680;
       line-height: 1.5;
       letter-spacing: -0.6px;
-      margin: 10px 0 11px;
+      margin: 6px 0 7px;
     }
     #theme-simple .journal-post-summary {
       font-size: 17px;
-      line-height: 1.85;
-      margin: 0 0 15px;
-      -webkit-line-clamp: 3;
+      line-height: 1.6;
+      margin: 0 0 9px;
+      -webkit-line-clamp: 2;
       color: var(--j-secondary);
     }
     #theme-simple .journal-post-meta {
@@ -1208,16 +1259,29 @@ const Style = () => (
         padding-bottom: 42px;
       }
       #theme-simple .journal-post-link {
-        padding: 24px 20px;
+        padding: 18px;
+        gap: 14px;
       }
       #theme-simple .journal-post h2 {
-        font-size: 22px;
-        margin-top: 9px;
+        font-size: 20px;
+        margin-top: 6px;
       }
       #theme-simple .journal-post-summary {
         font-size: 16px;
-        line-height: 1.85;
+        line-height: 1.6;
       }
+      #theme-simple .journal-photo-stack {
+        width: 90px;
+        height: 76px;
+      }
+      #theme-simple .journal-photo-stack img {
+        width: 76px;
+        height: 64px !important;
+        border-width: 2px;
+        border-radius: 9px;
+      }
+      #theme-simple .journal-photo-stack img:nth-child(2) { left: 6px; }
+      #theme-simple .journal-photo-stack img:nth-child(3) { left: 12px; }
       #theme-simple .journal-post-meta,
       #theme-simple .journal-post-read {
         font-size: 13px;
